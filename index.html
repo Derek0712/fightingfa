@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fighting Football Academy 揮霆足球學會</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F52BA', // 深藍
+                        secondary: '#A50044', // 鮮紅
+                        accent: '#1976D2', // 亮藍
+                        dark: '#1A2456',
+                        light: '#F5F7FA',
+                        barcaBlue: '#0A174E',
+                        barcaRed: '#A50044',
+                        barcaYellow: '#FFD600',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .gradient-overlay {
+                background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+            }
+        }
+    </style>
+    <style>
+        /* 紅藍主題漸變分隔線 */
+        .divider-redblue {
+            background: linear-gradient(to right, #0F52BA, #D32F2F);
+        }
+        /* Footer icon hover brand colors */
+        .group:hover .fa-facebook { color: #1877f3 !important; }
+        .group:hover .fa-whatsapp { color: #25D366 !important; }
+        .group:hover .fa-youtube-play { color: #FF0000 !important; }
+        .group:hover .fa-instagram {
+            background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            color: white !important;
+            border-radius: 20%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        .group:hover .fa-heart { color: #fe2c55 !important; }
+
+    </style>
+</head>
+<body class="font-inter bg-light text-dark antialiased">
+    <!-- 导航栏 -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between bg-gradient-to-r from-barcaBlue via-barcaRed to-barcaBlue backdrop-blur-sm shadow-sm">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-barcaYellow flex items-center justify-center">
+                    <img src="logo.png.jpg" alt="公司Logo" class="w-10 h-10" />
+                </div>
+                <span class="text-xl font-bold text-white">Fighting Football Academy<br class="md:hidden">揮霆足球學院</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="font-bold text-white hover:text-barcaYellow transition-colors">關於我們</a>
+                <a href="#classes" class="font-bold text-white hover:text-barcaYellow transition-colors">課程介紹</a>
+                <a href="#gallery" class="font-bold text-white hover:text-barcaYellow transition-colors">課堂掠影</a>
+                <a href="#locations" class="font-bold text-white hover:text-barcaYellow transition-colors">地點時間</a>
+                <a href="#events" class="font-bold text-white hover:text-barcaYellow transition-colors">近期活動</a>
+                <a href="#contact" class="font-bold text-white hover:text-barcaYellow transition-colors">聯絡我們</a>
+                <a href="https://forms.gle/Toyfk5iYjBCW2rrw6" target="_blank" class="bg-barcaYellow hover:bg-barcaRed hover:text-white text-barcaBlue px-6 py-2 rounded-full font-bold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">立即報名</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#about" class="font-medium py-2 border-b border-gray-100">關於我們</a>
+                <a href="#classes" class="font-medium py-2 border-b border-gray-100">課程介紹</a>
+                <a href="#gallery" class="font-medium py-2 border-b border-gray-100">課堂掠影</a>
+                <a href="#locations" class="font-medium py-2 border-b border-gray-100">地點時間</a>
+                <a href="#events" class="font-medium py-2 border-b border-gray-100">近期活動</a>
+                <a href="#contact" class="font-medium py-2 border-b border-gray-100">聯絡我們</a>
+                <a href="https://forms.gle/Toyfk5iYjBCW2rrw6" target="_blank" class="bg-accent text-white px-6 py-3 rounded-full font-medium text-center">立即報名</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区 -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div id="hero-carousel" class="w-full h-full absolute inset-0">
+                <img src="banner1.jpg" alt="輪播圖1" class="carousel-bg w-full h-full object-cover absolute inset-0 opacity-100 transition-opacity duration-1000" style="z-index:1;">
+                <img src="banner2.jpg.png" alt="輪播圖2" class="carousel-bg w-full h-full object-cover absolute inset-0 opacity-0 transition-opacity duration-1000" style="z-index:1;">
+                <img src="banner3.jpg.png" alt="輪播圖3" class="carousel-bg w-full h-full object-cover absolute inset-0 opacity-0 transition-opacity duration-1000" style="z-index:1;">
+                <div class="absolute inset-0 bg-dark/60" style="z-index:2;"></div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white leading-tight mb-6 text-shadow">
+                培育未來足球之星<br>從Fighting揮霆開始
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 max-w-2xl mx-auto mb-10">
+                專為3-12歲兒童設計的足球訓練課程，培養孩子的體能、協調性和團隊精神
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#classes" class="bg-primary hover:bg-barcaRed hover:text-white text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">了解課程</a>
+                <a href="https://forms.gle/Toyfk5iYjBCW2rrw6" target="_blank" class="bg-barcaYellow hover:bg-barcaRed hover:text-white text-barcaBlue px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">立即報名</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+            <a href="#about" class="text-white animate-bounce">
+                <i class="fa fa-angle-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-dark mb-4">關於揮霆足球學院<br><span class="text-base text-primary font-normal">Fighting Football Academy</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-6 divider-redblue"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">自2019年成立以來，Fighting揮霆一直致力於為香港的年輕足球愛好者提供專業的訓練環境</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-bold text-dark mb-6">我們的故事</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Fighting揮霆成立於2019年，目標是為3至12歲的兒童提供專業、有趣且安全的足球訓練環境。推廣草根足球運動，讓更多小朋友可以接觸足球運動。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        經過5年的發展，我們已培訓超過300名學員。我們的教練團隊由持有亞洲足協及香港足球總會教練證書的專業人士組成，確保每位學員都能獲得最優質的指導。
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-10">
+                        <div class="bg-light p-6 rounded-xl shadow-sm hover-scale">
+                            <div class="text-primary text-3xl font-bold mb-2">5+</div>
+                            <div class="text-gray-700">年教學經驗</div>
+                        </div>
+                        <div class="bg-light p-6 rounded-xl shadow-sm hover-scale">
+                            <div class="text-primary text-3xl font-bold mb-2">200+</div>
+                            <div class="text-gray-700">現時學員</div>
+                        </div>
+                        <div class="bg-light p-6 rounded-xl shadow-sm hover-scale">
+                            <div class="text-primary text-3xl font-bold mb-2">15+</div>
+                            <div class="text-gray-700">專業教練</div>
+                        </div>
+                        <div class="bg-light p-6 rounded-xl shadow-sm hover-scale">
+                            <div class="text-primary text-3xl font-bold mb-2">10+</div>
+                            <div class="text-gray-700">教學地點</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2 relative">
+                    <img src="shiming.jpg.png" alt="教練指導小朋友踢足球" class="w-full h-auto rounded-xl shadow-lg">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg max-w-xs">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                                <i class="fa fa-trophy text-primary text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-lg">我們的使命</h4>
+                        </div>
+                        <p class="text-gray-700">
+                            通過足球培養孩子的毅力、團隊精神和領導能力，幫助他們在球場上和生活中都能取得成功。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程介绍 -->
+    <section id="classes" class="py-20 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-dark mb-4">足球課程</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-6 divider-redblue"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">根據不同年齡和水平設計的專業足球課程，從基礎到精英，助您的孩子全面發展</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 恒常班 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-scale">
+                    <div class="h-60 overflow-hidden">
+                        <img src="course1.jpg.jpg" alt="恆常班課程" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-dark">恆常班</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6">
+                            為初學者設計的基礎課程，注重足球基本技術的培養，包括控球、傳球、射門等，同時培養孩子的協調性和運動能力。
+                        </p>
+                        <h4 class="font-bold text-dark mb-3">課程特色</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span class="text-gray-700">循序漸進的教學方法，適合不同年齡段的孩子</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span class="text-gray-700">每週一次的60分鐘訓練課程</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span class="text-gray-700">分爲小組指導</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span class="text-gray-700">定期安排内部比賽</span>
+                            </li>
+                        </ul>
+                        <a href="https://forms.gle/Toyfk5iYjBCW2rrw6" target="_blank" class="inline-block bg-primary hover:bg-barcaRed hover:text-white text-white px-6 py-3 rounded-full font-medium transition-all shadow-md hover:shadow-lg">
+                            報名恆常班
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 精英班 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-scale">
+                    <div class="h-60 overflow-hidden">
+                        <img src="course2.jpg.png" alt="精英班課程" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-dark">精英班</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6">
+                            為有一定足球基礎的孩子提供的高級課程，強化技術細節，培養戰術意識和比賽閱讀能力，適合有志於在足球領域深入發展的學員。
+                        </p>
+                        <h4 class="font-bold text-dark mb-3">課程特色</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-barcaRed mt-1 mr-2"></i>
+                                <span class="text-gray-700">學習比賽戰術，提升足球意識</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-barcaRed mt-1 mr-2"></i>
+                                <span class="text-gray-700">每週一次的90分鐘訓練課程</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-barcaRed mt-1 mr-2"></i>
+                                <span class="text-gray-700">定期參加内部和區域性比賽</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-barcaRed mt-1 mr-2"></i>
+                                <span class="text-gray-700">專業體能訓練</span>
+                            </li>
+                        </ul>
+                        <a href="https://forms.gle/Toyfk5iYjBCW2rrw6" target="_blank" class="inline-block border-2 border-barcaRed text-barcaRed bg-white hover:bg-barcaRed hover:text-white px-6 py-3 rounded-full font-medium transition-all shadow-md hover:shadow-lg">
+                            了解更多
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课堂掠影 -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-dark mb-4">課堂掠影</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-6 divider-redblue"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">透過這些照片，您可以了解我們的教學環境和孩子們在課堂上的精彩瞬間</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="gallery1.jpg.jpeg" alt="課堂掠影1" class="w-full h-60 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="gallery2.jpg.jpeg" alt="課堂掠影2" class="w-full h-60 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="gallery3.jpg.png" alt="課堂掠影3" class="w-full h-60 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="gallery4.jpg.png" alt="課堂掠影4" class="w-full h-60 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="gallery5.jpg.png" alt="課堂掠影5" class="w-full h-60 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="gallery6.jpg.png" alt="課堂掠影6" class="w-full h-60 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="gallery7.jpg.png" alt="課堂掠影7" class="w-full h-60 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="gallery8.jpg.png" alt="課堂掠影8" class="w-full h-60 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 近期活动 -->
+    <section id="events" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-dark mb-4">近期活動</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-6 divider-redblue"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">揮霆足球學院與多家機構緊密合作，定期舉辦豐富多元的活動，讓孩子在運動中鍛鍊體魄、培養團隊精神！</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="Activity1.jpg" alt="近期活動1" class="w-full h-48 object-cover">
+                    <div class="p-4 bg-white">
+                        <h4 class="font-bold text-dark mb-2">澳門足球賽</h4>
+                        <p class="text-gray-600 text-sm">澳門友誼賽結束後，揮霆足球學院的家長、學員與教練們一同聚餐慶功</p>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="Activity2.jpg" alt="近期活動2" class="w-full h-48 object-cover">
+                    <div class="p-4 bg-white">
+                        <h4 class="font-bold text-dark mb-2">親子足球日</h4>
+                        <p class="text-gray-600 text-sm">家長與孩子一起參與的親子足球活動</p>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="Activity3.jpg" alt="近期活動3" class="w-full h-48 object-cover">
+                    <div class="p-4 bg-white">
+                        <h4 class="font-bold text-dark mb-2">球隊友誼賽</h4>
+                        <p class="text-gray-600 text-sm">與其他球隊進行友誼比賽，培養競技精神</p>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-xl hover-scale cursor-pointer">
+                    <img src="Activity4.jpg" alt="近期活動4" class="w-full h-48 object-cover">
+                    <div class="p-4 bg-white">
+                        <h4 class="font-bold text-dark mb-2">足球訓練營</h4>
+                        <p class="text-gray-600 text-sm">足球訓練營專注於提升技術，同時培養學生的獨立自主能力。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="https://www.facebook.com/fightingfootballacademy/" target="_blank" class="inline-block bg-barcaRed hover:bg-barcaBlue hover:text-white text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    了解更多活動
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 地点时间 -->
+    <section id="locations" class="py-20 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-dark mb-4">地點與時間</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-6 divider-redblue"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">我們在香港多個地區設有訓練場地，方便不同區域的學員參加訓練</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-6 flex items-center"><i class="fa fa-calendar mr-2"></i>恆常班時間表</h3>
+                    <div class="bg-gradient-to-br from-blue-200/80 to-white rounded-2xl shadow-2xl p-8 border border-primary/20">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-lg text-dark">
+                                <thead>
+                                    <tr class="border-b-2 border-primary">
+                                        <th class="py-4 text-left font-bold text-primary">地點</th>
+                                        <th class="py-4 text-left font-bold text-primary">時間</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-primary/5 transition">
+                                        <td class="py-4 font-semibold">粉嶺聯和墟球場</td>
+                                        <td class="py-4">星期三 17:00-18:00</td>
+                                    </tr>
+                                    <tr class="hover:bg-primary/5 transition">
+                                        <td class="py-4 font-semibold">慈雲山球場</td>
+                                        <td class="py-4">星期六 10:00-11:00</td>
+                                    </tr>
+                                    <tr class="hover:bg-primary/5 transition">
+                                        <td class="py-4 font-semibold">粉嶺聯和墟球場</td>
+                                        <td class="py-4">星期六 14:00-15:00</td>
+                                    </tr>
+                                    <tr class="hover:bg-primary/5 transition">
+                                        <td class="py-4 font-semibold">觀塘區球場</td>
+                                        <td class="py-4">星期六 17:00-18:00</td>
+                                    </tr>
+                                    <tr class="hover:bg-primary/5 transition">
+                                        <td class="py-4 font-semibold">鑽石山區球場</td>
+                                        <td class="py-4">星期六 18:00-19:00</td>
+                                    </tr>
+                                    <tr class="hover:bg-primary/5 transition">
+                                        <td class="py-4 font-semibold">上水區球場</td>
+                                        <td class="py-4">星期六 18:00-19:00</td>
+                                    </tr>
+                                    <tr class="hover:bg-primary/5 transition">
+                                        <td class="py-4 font-semibold">火炭區球場</td>
+                                        <td class="py-4">星期日 9:30-10:30</td>
+                                    </tr>
+                                    <tr class="hover:bg-primary/5 transition">
+                                        <td class="py-4 font-semibold">大角咀區球場</td>
+                                        <td class="py-4">星期日 10:00-11:00</td>
+                                    </tr>
+                                    <tr class="hover:bg-primary/5 transition">
+                                        <td class="py-4 font-semibold">粉嶺聯和墟球場</td>
+                                        <td class="py-4">星期日 17:00-18:00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold text-barcaRed mb-6 flex items-center"><i class="fa fa-star mr-2"></i>精英班時間表</h3>
+                    <div class="bg-gradient-to-br from-red-200/80 to-white rounded-2xl shadow-2xl p-8 border border-barcaRed/20">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-lg text-dark">
+                                <thead>
+                                    <tr class="border-b-2 border-barcaRed">
+                                        <th class="py-4 text-left font-bold text-barcaRed">地點</th>
+                                        <th class="py-4 text-left font-bold text-barcaRed">時間</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-accent/5 transition">
+                                        <td class="py-4 font-semibold">粉嶺聯和墟球場</td>
+                                        <td class="py-4">星期三 18:15-19:30（新界隊進階訓練）</td>
+                                    </tr>
+                                    <tr class="hover:bg-accent/5 transition">
+                                        <td class="py-4 font-semibold">粉嶺聯和墟球場</td>
+                                        <td class="py-4">星期日 15:45-17:00（新界隊進階訓練）</td>
+                                    </tr>
+                                    <tr class="hover:bg-accent/5 transition">
+                                        <td class="py-4 font-semibold">九龍區足球場</td>
+                                        <td class="py-4">星期五 18:00-19:30（九龍精英隊訓練）</td>
+                                    </tr>
+                                    <tr class="hover:bg-accent/5 transition">
+                                        <td class="py-4 font-semibold">九龍區足球場</td>
+                                        <td class="py-4">星期六 16:00-17:30（九龍精英隊訓練）</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-dark mb-4">聯絡我們</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-6 divider-redblue"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">如有任何查詢，歡迎通過以下方式與我們聯繫</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <div class="bg-light rounded-xl shadow-lg p-8">
+                        <h3 class="text-xl font-bold text-dark mb-6">聯絡方式</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-phone text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">電話</h4>
+                                    <p class="text-gray-700">+852 60555898</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">電子郵件</h4>
+                                    <p class="text-gray-700">fightingfa@yahoo.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="font-bold text-dark mb-4">關注我們</h4>
+                            <div class="flex space-x-4">
+                                <a href="https://www.facebook.com/fightingfootballacademy/" class="group w-12 h-12 rounded-full bg-white flex items-center justify-center transition-colors" target="_blank" rel="noopener"><i class="fa fa-facebook text-2xl text-dark transition-colors"></i></a>
+                                <a href="https://www.instagram.com/fightingfootballacademy?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="group w-12 h-12 rounded-full bg-white flex items-center justify-center transition-colors" target="_blank" rel="noopener"><i class="fa fa-instagram text-2xl text-dark transition-colors"></i></a>
+                                <a href="https://wa.me/85260555898" class="group w-12 h-12 rounded-full bg-white flex items-center justify-center transition-colors" target="_blank" rel="noopener"><i class="fa fa-whatsapp text-2xl text-dark transition-colors"></i></a>
+                                <a href="https://www.youtube.com/@fightingfootballacademy6195" class="group w-12 h-12 rounded-full bg-white flex items-center justify-center transition-colors" target="_blank" rel="noopener"><i class="fa fa-youtube-play text-2xl text-dark transition-colors"></i></a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-light rounded-xl shadow-lg p-8">
+                        <h3 class="text-xl font-bold text-dark mb-6">填寫諮詢表單</h3>
+                        <form id="whatsapp-inquiry-form">
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                                    <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="請輸入您的姓名">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-gray-700 font-medium mb-2">電話</label>
+                                    <input type="tel" id="phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="請輸入您的電話">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="email" class="block text-gray-700 font-medium mb-2">電子郵件</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="請輸入您的電子郵件">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="inquiry-type" class="block text-gray-700 font-medium mb-2">查詢類型</label>
+                                <select id="inquiry-type" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                    <option value="">請選擇查詢類型</option>
+                                    <option value="course">諮詢課程</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 font-medium mb-2">留言</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="請輸入您的留言或諮詢內容"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-all shadow-md hover:shadow-lg">
+                                通過 WhatsApp 提交諮詢
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 报名区域 -->
+    <section class="py-16 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-[clamp(1.5rem,3vw,2.25rem)] font-bold mb-6">立即報名參加 Fighting 揮霆足球課程</h2>
+            <p class="text-lg text-white/90 max-w-2xl mx-auto mb-10">
+                給孩子一個充滿活力和挑戰的童年，培養他們的足球技能和團隊精神
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://forms.gle/Toyfk5iYjBCW2rrw6" target="_blank" class="bg-barcaYellow hover:bg-secondary hover:text-white text-barcaBlue px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">線上報名表單</a>
+                <a href="#contact" class="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-4 rounded-full font-semibold text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">聯絡我們</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-white flex items-center justify-center">
+                            <img src="logo.png.jpg" alt="公司Logo" class="w-10 h-10" />
+                        </div>
+                        <span class="text-xl font-bold text-white">Fighting Football Academy<br>揮霆足球學院</span>
+                    </div>
+                    <p class="text-white mb-6 font-medium">
+                        專業的兒童足球培訓機構，致力於為3-12歲的孩子提供高質量的足球教育。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/fightingfootballacademy/" class="text-white group transition-colors" target="_blank" rel="noopener"><i class="fa fa-facebook transition-colors"></i></a>
+                        <a href="https://www.instagram.com/fightingfootballacademy?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="text-white group transition-colors" target="_blank" rel="noopener"><i class="fa fa-instagram transition-colors"></i></a>
+                        <a href="https://wa.me/85260555898" class="text-white group transition-colors" target="_blank" rel="noopener"><i class="fa fa-whatsapp transition-colors"></i></a>
+                        <a href="https://www.youtube.com/@fightingfootballacademy6195" class="text-white group transition-colors" target="_blank" rel="noopener"><i class="fa fa-youtube-play transition-colors"></i></a>
+
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">快速鏈接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-white hover:text-barcaRed transition-colors font-medium">關於我們</a></li>
+                        <li><a href="#classes" class="text-white hover:text-barcaRed transition-colors font-medium">課程介紹</a></li>
+                        <li><a href="#gallery" class="text-white hover:text-barcaRed transition-colors font-medium">課堂掠影</a></li>
+                        <li><a href="#locations" class="text-white hover:text-barcaRed transition-colors font-medium">地點時間</a></li>
+                        <li><a href="#contact" class="text-white hover:text-barcaRed transition-colors font-medium">聯絡我們</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">課程</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white hover:text-barcaRed transition-colors font-medium">恆常班</a></li>
+                        <li><a href="#" class="text-white hover:text-barcaRed transition-colors font-medium">精英班</a></li>
+                        <li><a href="#" class="text-white hover:text-barcaRed transition-colors font-medium">足球營</a></li>
+                        <li><a href="#" class="text-white hover:text-barcaRed transition-colors font-medium">海外訓練</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">聯絡我們</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-phone text-white mt-1 mr-3"></i>
+                            <span class="text-white font-medium">+852 60555898</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope text-white mt-1 mr-3"></i>
+                            <span class="text-white font-medium">fightingfa@yahoo.com</span>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-secondary pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-white text-sm mb-4 md:mb-0 font-medium">
+                        &copy; Fighting Football Academy 揮霆足球學院. 版權所有.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform transition-all duration-300 opacity-0 translate-y-10">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- 图片模态框 -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center">
+        <div class="relative max-w-4xl max-h-full mx-4">
+            <img id="modal-image" src="" alt="大圖預覽" class="max-w-full max-h-full object-contain">
+            <button id="close-modal" class="absolute top-4 right-4 text-white text-3xl hover:text-gray-300 transition-colors">
+                <i class="fa fa-times"></i>
+            </button>
+            <button id="prev-image" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-3xl hover:text-gray-300 transition-colors">
+                <i class="fa fa-chevron-left"></i>
+            </button>
+            <button id="next-image" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-3xl hover:text-gray-300 transition-colors">
+                <i class="fa fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-md');
+                navbar.classList.remove('py-3');
+                backToTop.classList.remove('opacity-0', 'translate-y-10');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow-md');
+                backToTop.classList.add('opacity-0', 'translate-y-10');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动端菜单
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // 返回顶部按钮
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 图片模态框功能
+        const modal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+        const closeModal = document.getElementById('close-modal');
+        const prevButton = document.getElementById('prev-image');
+        const nextButton = document.getElementById('next-image');
+        
+        let currentImageIndex = 0;
+        let allImages = [];
+        
+        // 获取所有图片（包括课堂掠影和近期活动）
+        function getAllImages() {
+            const galleryImages = document.querySelectorAll('#gallery img');
+            const eventImages = document.querySelectorAll('#events img');
+            return [...galleryImages, ...eventImages];
+        }
+        
+        // 初始化图片数组
+        allImages = getAllImages();
+        
+        // 为所有图片添加点击事件
+        allImages.forEach((img, index) => {
+            img.addEventListener('click', function() {
+                currentImageIndex = index;
+                showModal();
+            });
+        });
+        
+        // 显示模态框
+        function showModal() {
+            modalImage.src = allImages[currentImageIndex].src;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            updateNavigationButtons();
+        }
+        
+        // 隐藏模态框
+        function hideModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 更新导航按钮状态
+        function updateNavigationButtons() {
+            prevButton.style.display = currentImageIndex === 0 ? 'none' : 'block';
+            nextButton.style.display = currentImageIndex === allImages.length - 1 ? 'none' : 'block';
+        }
+        
+        // 显示上一张图片
+        function showPrevImage() {
+            if (currentImageIndex > 0) {
+                currentImageIndex--;
+                modalImage.src = allImages[currentImageIndex].src;
+                updateNavigationButtons();
+            }
+        }
+        
+        // 显示下一张图片
+        function showNextImage() {
+            if (currentImageIndex < allImages.length - 1) {
+                currentImageIndex++;
+                modalImage.src = allImages[currentImageIndex].src;
+                updateNavigationButtons();
+            }
+        }
+        
+        // 事件监听器
+        closeModal.addEventListener('click', hideModal);
+        prevButton.addEventListener('click', showPrevImage);
+        nextButton.addEventListener('click', showNextImage);
+        
+        // 点击模态框背景关闭
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                hideModal();
+            }
+        });
+        
+        // 键盘导航
+        document.addEventListener('keydown', function(e) {
+            if (!modal.classList.contains('hidden')) {
+                if (e.key === 'Escape') {
+                    hideModal();
+                } else if (e.key === 'ArrowLeft') {
+                    showPrevImage();
+                } else if (e.key === 'ArrowRight') {
+                    showNextImage();
+                }
+            }
+        });
+
+        // 輪播背景圖
+        const carouselImages = document.querySelectorAll('#hero-carousel .carousel-bg');
+        let carouselIndex = 0;
+        setInterval(() => {
+            carouselImages.forEach((img, idx) => {
+                img.classList.remove('opacity-100');
+                img.classList.add('opacity-0');
+            });
+            carouselIndex = (carouselIndex + 1) % carouselImages.length;
+            carouselImages[carouselIndex].classList.remove('opacity-0');
+            carouselImages[carouselIndex].classList.add('opacity-100');
+        }, 4000);
+
+        document.getElementById('whatsapp-inquiry-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var name = document.getElementById('name').value.trim();
+            var phone = document.getElementById('phone').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var inquiryType = document.getElementById('inquiry-type').options[document.getElementById('inquiry-type').selectedIndex].text;
+            var message = document.getElementById('message').value.trim();
+            var text =
+                '【網站諮詢表單】%0A' +
+                '姓名：' + name + '%0A' +
+                '電話：' + phone + '%0A' +
+                '電郵：' + email + '%0A' +
+                '查詢類型：' + inquiryType + '%0A' +
+                '留言：' + message;
+            var whatsappUrl = 'https://wa.me/85260555898?text=' + text;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
